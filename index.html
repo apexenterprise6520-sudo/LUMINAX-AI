@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A1430">
+<title>LUMINAX AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Orbitron:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A1430;--blue:#6F8CE0;--gold:#E0B95C;--pur:#1B3A7A}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#e8f0ff;font:16px Inter,sans-serif;min-height:100vh;overflow-x:hidden;padding-bottom:90px}
+#bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% -10%,#1E3C80aa,transparent 60%),radial-gradient(ellipse at 50% 110%,#12306a88,transparent 55%),linear-gradient(180deg,#0B1736,#070F26)}
+#bg::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27220%27%20height%3D%27220%27%20fill%3D%27none%27%20stroke%3D%27%236F8CE0%27%20stroke-width%3D%271%27%3E%3Cpath%20d%3D%27M0%2040H60L80%2060H150M220%20130H165L145%20110H100M50%20220V170L70%20150M170%200V50L190%2070H220M20%20120H40L55%20135%27%2F%3E%3Cg%20fill%3D%27%230B1736%27%20stroke%3D%27%23E0B95C%27%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%2760%27%20r%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27110%27%20r%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%2770%27%20cy%3D%27150%27%20r%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%27135%27%20r%3D%272%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0/220px 220px;opacity:.4;-webkit-mask-image:radial-gradient(ellipse at 50% 45%,transparent 20%,#000 90%);mask-image:radial-gradient(ellipse at 50% 45%,transparent 20%,#000 90%);animation:aur 14s infinite alternate}
+#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(#7C93E0 1px,transparent 1.6px) 0 0/12px 12px;opacity:.5;-webkit-mask-image:radial-gradient(circle at 0% 8%,#000,transparent 35%),radial-gradient(circle at 100% 92%,#000,transparent 35%);mask-image:radial-gradient(circle at 0% 8%,#000,transparent 35%),radial-gradient(circle at 100% 92%,#000,transparent 35%)}
+@keyframes aur{to{filter:hue-rotate(12deg)}}
+h1,h2,h3{font-family:Inter,sans-serif;font-weight:700;color:#fff;background:none;-webkit-text-fill-color:#fff;text-shadow:0 0 18px #6F8CE055}
+.page{display:none;max-width:560px;margin:0 auto;padding:20px 16px;animation:in .4s}
+.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateX(30px)}}
+.card{background:#0f1f4599;backdrop-filter:blur(14px);border:1px solid #6F8CE066;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 8px 30px #0006;transition:.3s;animation:pulse 4s infinite}
+.card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 0 25px #E0B95C55}
+@keyframes pulse{50%{border-color:#6F8CE022}}
+label{display:block;color:var(--gold);font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;min-height:48px;padding:12px;border-radius:12px;border:1px solid #E0B95C88;background:#0c1935;color:#fff;font:inherit}
+input:focus,select:focus,textarea:focus{outline:0;box-shadow:0 0 14px var(--blue)}
+button,.btn{min-height:48px;padding:12px 20px;border:0;border-radius:12px;font:600 16px Inter;cursor:pointer;color:#14100a;background:linear-gradient(90deg,#F0D58A,#C99A3E);box-shadow:0 0 18px #E0B95C66;position:relative;overflow:hidden;width:100%;margin-top:12px;display:block;text-align:center;text-decoration:none}
+button.sm{width:auto;display:inline-block;margin:4px;min-height:40px;padding:8px 12px}
+button.green{background:#19c453;color:#fff}button.red{background:#e33;color:#fff}
+.ripple{position:absolute;border-radius:50%;background:#fff8;transform:scale(0);animation:rp .6s}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+.logo{text-align:center}.logo svg{width:120px;filter:drop-shadow(0 0 12px #E0B95C)}
+.logo b{display:block;font:800 30px Orbitron;letter-spacing:10px;color:var(--gold);text-shadow:0 0 15px #E0B95C}
+.sub{text-align:center;color:#7C93E0}
+a{color:var(--gold)}
+.small{font-size:12px;color:#8fa0c8;text-align:center;margin-top:14px}
+#dock{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:none;gap:4px;background:#0f1f45dd;backdrop-filter:blur(16px);border:1px solid #6F8CE066;border-radius:30px;padding:6px;z-index:9;width:min(94%,420px);justify-content:space-around}
+#dock a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;border-radius:20px;filter:grayscale(1)}
+#dock a.on{filter:none;background:#E0B95C22;animation:bn .5s;text-shadow:0 0 12px #E0B95C}
+@keyframes bn{50%{transform:translateY(-8px)}}
+#chatlog{min-height:300px;max-height:55vh;overflow-y:auto}
+.m{padding:10px 14px;border-radius:16px;margin:8px 0;max-width:85%;white-space:pre-wrap}
+.u{background:linear-gradient(90deg,#F0D58A,#C99A3E);color:#0A1430;margin-left:auto}
+.t{background:#ffffff18;border:1px solid var(--blue)}
+#load{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:1s}
+#load svg{width:130px;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{position:absolute;width:150px;height:150px;border:2px solid var(--blue);border-radius:50%;animation:ex 2s infinite}
+@keyframes ex{to{transform:scale(3);opacity:0}}
+.bar{width:70%;height:8px;background:#fff2;border-radius:8px;margin-top:40px}
+#fill{height:100%;width:0;background:var(--gold);border-radius:8px;box-shadow:0 0 12px #E0B95C;transition:3s linear}
+.spin{width:36px;height:36px;border:3px solid transparent;border-top-color:var(--blue);border-bottom-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;margin:10px auto;display:none}
+#wm{position:fixed;right:10px;bottom:2px;font-size:11px;color:#E0B95Caa;z-index:10}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ---- design from reference picture ---- */
+#frame{position:fixed;inset:8px;pointer-events:none;z-index:8;opacity:.65;background:
+linear-gradient(#E0B95C,#E0B95C) top left/30px 2px no-repeat,linear-gradient(#E0B95C,#E0B95C) top left/2px 30px no-repeat,
+linear-gradient(#E0B95C,#E0B95C) top right/30px 2px no-repeat,linear-gradient(#E0B95C,#E0B95C) top right/2px 30px no-repeat,
+linear-gradient(#6F8CE0,#6F8CE0) bottom left/30px 2px no-repeat,linear-gradient(#6F8CE0,#6F8CE0) bottom left/2px 30px no-repeat,
+linear-gradient(#6F8CE0,#6F8CE0) bottom right/30px 2px no-repeat,linear-gradient(#6F8CE0,#6F8CE0) bottom right/2px 30px no-repeat}
+.card{position:relative;border-radius:16px;border:1px solid #6F8CE04d;background:linear-gradient(160deg,#13244f99,#0b1636aa)}
+.card::before,.card::after{content:"";position:absolute;width:30px;height:30px;pointer-events:none;border:2px solid #E0B95C;filter:drop-shadow(0 0 4px #E0B95C88)}
+.card::before{top:-1px;left:-1px;border-right:0;border-bottom:0;border-top-left-radius:16px}
+.card::after{bottom:-1px;right:-1px;border-left:0;border-top:0;border-bottom-right-radius:16px}
+#chatlog::before,#chatlog::after{display:none}
+input,select,textarea{border-radius:10px;background:#0e1b40;border:1px solid #E0B95C99}
+button,.btn{border-radius:10px;box-shadow:0 4px 18px #E0B95C44,inset 0 1px 0 #ffffff88;font-weight:700}
+.logo svg{width:150px;filter:drop-shadow(0 0 14px #E0B95C77)}
+.logo b{font:600 28px Cinzel,serif;letter-spacing:.42em;padding-left:.42em;margin-top:6px;background:linear-gradient(180deg,#FFF1C1,#E0B95C 55%,#A97C28);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px #E0B95C66)}
+.logo b::after{content:"";display:block;width:120px;height:1px;margin:10px auto 0;background:linear-gradient(90deg,transparent,#E0B95C,transparent)}
+.px{animation:rise 3s linear infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(6px)}30%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.ray{animation:sh 3.5s ease-in-out infinite alternate}
+@keyframes sh{from{opacity:.3}to{opacity:.9}}
+.nd{animation:nd 2s ease-in-out infinite alternate}
+@keyframes nd{from{opacity:.3}to{opacity:1}}
+.portal{position:relative;width:200px;height:200px;display:grid;place-items:center}
+.portal .ring,.portal .ring2{position:absolute;inset:0;margin:auto;border-radius:50%}
+.portal .ring{width:150px;height:150px}
+.ring2{width:190px;height:190px;border:1px dashed #E0B95C88;animation:spin 20s linear infinite}
+#load svg{width:160px;animation:pl 2.6s ease-in-out infinite}
+@keyframes pl{50%{transform:scale(1.05);filter:drop-shadow(0 0 22px #E0B95C)}}
+@media (prefers-reduced-motion:reduce){.px,.ray,.nd,#load svg,.ring2{animation:none}}
+#dock{gap:2px}#dock a{font-size:20px}
+.cl{min-height:180px;max-height:50vh;overflow-y:auto}
+.orb{width:200px;height:200px;margin:20px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#6F8CE055,transparent 70%);border:2px solid #E0B95C;box-shadow:0 0 40px #E0B95C77,inset 0 0 30px #6F8CE055;animation:pl 3s infinite}
+.orb svg{width:110px}.wave{display:flex;gap:4px;justify-content:center;height:40px;align-items:center}
+.wave i{width:4px;height:8px;background:#E0B95C;border-radius:3px;animation:wv .8s infinite alternate}.wave i:nth-child(odd){animation-delay:.3s}
+@keyframes wv{to{height:36px}}
+.drop{border:2px dashed #E0B95C;border-radius:16px;padding:22px;text-align:center;box-shadow:0 0 18px #E0B95C44}
+@media(min-width:900px){#dock{left:12px;top:12px;bottom:12px;transform:none;width:72px;flex-direction:column;justify-content:flex-start;border-radius:24px;overflow:auto}body{padding-left:100px}#dock a{flex:none}}
+</style></head><body>
+<div id="bg"></div><div id="frame"></div>
+
+<!-- LOGO (book) reused via <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gd" gradientUnits="userSpaceOnUse" x1="0" y1="24" x2="0" y2="90"><stop offset="0" stop-color="#FFF1C1"/><stop offset=".5" stop-color="#E0B95C"/><stop offset="1" stop-color="#A97C28"/></linearGradient>
+<linearGradient id="ray" gradientUnits="userSpaceOnUse" x1="60" y1="38" x2="60" y2="0"><stop offset="0" stop-color="#F0D58A" stop-opacity=".9"/><stop offset="1" stop-color="#F0D58A" stop-opacity="0"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#6F8CE0" stop-opacity=".5"/><stop offset="1" stop-color="#6F8CE0" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<g id="page">
+<path d="M58 40C48 31 31 30 14 36V80C31 74 48 75 58 84Z" fill="#0B1736" fill-opacity=".65" stroke="url(#gd)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M58 46C49 38 34 37 20 42V74C34 69 49 70 58 78" fill="none" stroke="url(#gd)" stroke-width="1" opacity=".7"/>
+<path d="M26 48H38L44 54H55M26 58H35L41 64H55M26 68H42L47 73H55" fill="none" stroke="#7FA0F0" stroke-width="1.1" stroke-linejoin="round"/>
+<circle class="nd" cx="26" cy="48" r="1.8" fill="#F0D58A"/><circle class="nd" cx="26" cy="58" r="1.8" fill="#F0D58A" style="animation-delay:.4s"/><circle class="nd" cx="26" cy="68" r="1.8" fill="#F0D58A" style="animation-delay:.8s"/>
+<circle cx="55" cy="54" r="1.4" fill="#7FA0F0"/><circle cx="55" cy="64" r="1.4" fill="#7FA0F0"/><circle cx="55" cy="73" r="1.4" fill="#7FA0F0"/>
+</g>
+<g id="book">
+<ellipse cx="60" cy="52" rx="56" ry="42" fill="url(#halo)"/>
+<g class="ray" fill="none" stroke="url(#ray)" stroke-width="1.1" stroke-linecap="round"><path d="M60 36V1M60 36L44 4M60 36L76 4M60 36L29 12M60 36L91 12M60 36L14 24M60 36L106 24"/></g>
+<g filter="url(#glow)">
+<use href="#page"/><use href="#page" transform="translate(120 0) scale(-1 1)"/>
+<path d="M60 38V87" stroke="url(#gd)" stroke-width="1.8" fill="none"/>
+<path d="M9 85C30 79 47 80 60 91C73 80 90 79 111 85" fill="none" stroke="url(#gd)" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M60 12L61.7 20.3L70 22L61.7 23.7L60 32L58.3 23.7L50 22L58.3 20.3Z" fill="#FFF1C1"/>
+</g>
+<path d="M22 12L23 17L28 18L23 19L22 24L21 19L16 18L21 17Z" fill="#F0D58A" opacity=".85"/>
+<path d="M99 6L100 11L105 12L100 13L99 18L98 13L93 12L98 11Z" fill="#F0D58A" opacity=".85"/>
+<g fill="#F0D58A"><rect class="px" x="47" y="24" width="2.4" height="2.4"/><rect class="px" x="72" y="24" width="2.4" height="2.4" style="animation-delay:.6s"/><rect class="px" x="42" y="15" width="1.8" height="1.8" style="animation-delay:1.2s"/><rect class="px" x="77" y="14" width="1.8" height="1.8" style="animation-delay:1.8s"/><rect class="px" x="53" y="9" width="1.6" height="1.6" style="animation-delay:2.2s"/><rect class="px" x="67" y="7" width="1.6" height="1.6" style="animation-delay:.9s"/><rect class="px" x="37" y="26" width="1.6" height="1.6" style="animation-delay:1.5s"/><rect class="px" x="82" y="27" width="1.6" height="1.6" style="animation-delay:2.6s"/></g>
+</g></defs></svg>
+
+<div id="load"><div class="portal"><div class="ring"></div><div class="ring2"></div><svg viewBox="0 0 120 100"><use href="#book"/></svg></div><b id="lt" style="margin-top:26px;font:600 15px Cinzel,serif;letter-spacing:.2em;color:#E0B95C;text-align:center">Initializing LUMINAX...</b><div class="bar"><div id="fill"></div></div></div>
+
+<!-- LOGIN -->
+<section class="page" id="login">
+<div class="logo"><svg viewBox="0 0 120 100"><use href="#book"/></svg><b>LUMINAX</b></div>
+<h2 style="text-align:center">Welcome Back</h2><p class="sub">Step Into Tomorrow. Learn Beyond Today.</p>
+<div class="card"><label>Phone or Username</label><input id="lu"><label>Password</label><input id="lp" type="password">
+<button onclick="login()">Log In</button><div class="spin" id="s1"></div>
+<p class="small"><a href="#" onclick="alert('Contact Apex Enterprise on WhatsApp to reset your password.')">Forgot Password</a> · Don't have an account? <a href="#signup">Create Account</a> · <a href="#terms">Terms &amp; Policy</a></p></div>
+<p class="small">LUMINAX is a learning helper, not a replacement for your teacher. Always verify exam answers.</p>
+</section>
+
+<!-- SIGNUP -->
+<section class="page" id="signup">
+<div class="logo"><svg viewBox="0 0 120 100"><use href="#book"/></svg><b>LUMINAX</b></div>
+<h2 style="text-align:center">Create Account</h2><p class="sub">Join LUMINAX to get started</p>
+<div class="card">
+<label>Profile Picture</label><input type="file" id="sp" accept="image/*">
+<label>Full Name</label><input id="sn" placeholder="Enter your full name">
+<label>Age</label><input id="sa" type="number">
+<label>Date of Birth (for your account profile)</label><input id="sd" type="date">
+<label>Class / Country Curriculum</label>
+<select id="sc" onchange="uni.style.display=this.value=='University'?'block':'none'"></select>
+<select id="uni" style="display:none;margin-top:8px"></select>
+<label>Country</label><input id="sco" value="Nigeria">
+<label>School Name</label><input id="ss">
+<label>Your Number OR Parent/Guardian Number</label><input id="sph" type="tel">
+<label>Language</label><select id="sl"><option>English<option>Hausa<option>Yoruba<option>Igbo<option>Pidgin<option>French<option>Spanish<option>Arabic</select>
+<label>How do you like to learn?</label><select id="sst"><option>Story<option>Video<option>Game<option>Examples</select>
+<label>What do you want to be in future?</label><input id="sf">
+<label>Short description of you</label><textarea id="sde" rows="3" placeholder="I am shy, I love football, I hate Maths, I learn fast when you use stories"></textarea>
+<label>Password</label><input id="sp1" type="password"><label>Confirm Password</label><input id="sp2" type="password">
+<label style="font-weight:400"><input type="checkbox" id="sag" style="width:auto;min-height:0"> I agree to LUMINAX <a href="#terms">Terms &amp; Policy</a></label>
+<button onclick="signup()">Create Account</button><div class="spin" id="s2"></div>
+<p class="small">Already have an account? <a href="#login">Log In</a></p></div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="page" id="dash">
+<div class="row"><div class="logo"><svg viewBox="0 0 120 100" style="width:44px"><use href="#book"/></svg></div><b id="dn"></b><b>🔥 <span id="dst">0</span></b></div>
+<input placeholder="Ask LUMINAX anything..." onkeydown="if(event.key=='Enter'){go('chat');ci.value=this.value;send()}">
+<div class="card" id="remind">Welcome back <b class="nm"></b>! Last time we were learning <b id="lt2">a new topic</b>. Continue?
+<button class="sm" onclick="go('chat');remind.remove()">YES, CONTINUE</button><button class="sm" onclick="remind.remove();go('chat')">NO, START NEW</button></div>
+<div class="card"><h3>Subscription</h3><p id="substat"></p><p id="cd" style="color:var(--gold);font-family:Orbitron"></p><a class="btn" href="#sub">Subscribe</a></div>
+<div class="card"><h3>Today's Challenge</h3><p>Solve one question today to keep your streak!</p><button onclick="go('daily')">Start Challenge</button></div>
+<div class="card"><h3>Progress</h3><div style="background:#fff2;border-radius:8px"><div style="width:35%;height:10px;background:linear-gradient(90deg,#F0D58A,#C99A3E);border-radius:8px;box-shadow:0 0 10px #E0B95C"></div></div></div>
+<div class="card">📥 Download Today's Lesson when you have WiFi, and learn offline. We are building the LUMINAX App so you can learn even without data. Help us build it for you - share LUMINAX with a friend.
+<button onclick="dl()">Download Today's Lesson</button></div>
+</section>
+
+<!-- CHAT -->
+<section class="page" id="chat">
+<div class="row"><h3>LUMINAX</h3><span id="left" style="color:var(--gold)"></span></div>
+<div class="card" id="chatlog"></div><div class="spin" id="s3"></div>
+<input id="ci" placeholder="Type your question..." onkeydown="if(event.key=='Enter')send()">
+<button onclick="send()">Send</button><button class="sm" onclick="localStorage.removeItem('chat_'+me.id);chatlog.innerHTML=''">New Chat</button>
+<p class="small">LUMINAX can make mistakes. Check important answers with your teacher or textbook, especially for exams.</p>
+</section>
+
+<!-- SUBSCRIPTION -->
+<section class="page" id="sub"><h2>Subscription</h2>
+<div class="card"><h3>Daily</h3>₦500 · 1 day<button onclick="pick('Daily',500)">Choose</button></div>
+<div class="card" style="border-color:#E0B95C;box-shadow:0 0 25px #E0B95C"><h3>Weekly ⭐ Most Popular</h3>₦1,500 · 7 days<button onclick="pick('Weekly',1500)">Choose</button></div>
+<div class="card"><h3>Monthly · Best Value</h3>₦4,000 · 30 days<button onclick="pick('Monthly',4000)">Choose</button></div>
+<div class="card"><h3>Term · For Parents</h3>₦10,000 · 3 months<button onclick="pick('Term',10000)">Choose</button></div>
+</section>
+
+<!-- PAYMENT -->
+<section class="page" id="pay"><h2>Payment</h2>
+<div class="card"><p>Plan: <b id="pp"></b> · Amount: <b id="pa"></b></p>
+<p>Bank: Moniepoint<br>Account Number: <b>7065205154</b><br>Account Name: <b>Chimobi Maximus Onyeleonu</b></p>
+<button class="sm" onclick="navigator.clipboard.writeText('7065205154');alert('Copied')">Copy Account Number</button>
+<button class="sm" onclick="navigator.clipboard.writeText('Chimobi Maximus Onyeleonu');alert('Copied')">Copy Account Name</button>
+<label>Username</label><input id="pu"><label>Plan Paid For</label><input id="pl">
+<label>Name Of Account You Sent Money From</label><input id="ps"><label>Amount Sent</label><input id="pm" type="number">
+<label>Receipt Screenshot</label><input type="file" id="pr" accept="image/*">
+<button onclick="submitPay()">I Have Paid - Submit</button><div class="spin" id="s4"></div>
+<p class="small">Your account will be activated within 24 hours after we confirm your payment. Usually 5 to 30 minutes. Please wait.</p>
+<div id="paydone"></div></div></section>
+
+<!-- CONTACT -->
+<section class="page" id="contact"><h2>Need Help? Contact Apex Enterprise</h2><div class="card">
+<p>Email: apexenterprise6520@gmail.com</p><a class="btn" href="mailto:apexenterprise6520@gmail.com">Send Email</a>
+<p style="margin-top:12px">WhatsApp: +2347065205154</p><a class="btn" href="https://wa.me/2347065205154">Chat on WhatsApp</a>
+<p class="small">Incase of any trouble, message us on WhatsApp or Email. We reply within 1 hour.</p></div></section>
+
+<!-- SETTINGS -->
+<section class="page" id="set"><h2>Settings</h2><div class="card">
+<label>Country</label><input id="setco"><label>Class (Curriculum Sync)</label><select id="setcl"></select><label>Language</label><select id="setlg"><option>English<option>Hausa<option>Yoruba<option>Igbo<option>Pidgin<option>French<option>Spanish<option>Arabic</select><button onclick="saveSet()">Save Profile</button><label>Teacher Mood</label><select id="mood" onchange="localStorage.mood=this.value"><option>Friendly<option>Funny<option>Strict<option>Motherly<option>Coach</select>
+<button onclick="document.body.style.filter=document.body.style.filter?'':'invert(1) hue-rotate(180deg)'">Dark / Light Mode</button>
+<button onclick="localStorage.clear();alert('Memories deleted')">Delete All Memories</button>
+<button class="red" onclick="logout()">Log Out</button><p class="small"><a href="#terms">Terms &amp; Policy</a></p></div></section>
+
+<!-- TERMS -->
+<section class="page" id="terms"><h2>Terms &amp; Policy</h2><div class="card">
+<p>a) LUMINAX is for learning, not for cheating in exams. Do not use it to get answers inside the exam hall.</p><br>
+<p>b) Do not share your account, abuse the AI, use bad words to the teacher, or send fake payment receipts.</p><br>
+<p>c) LUMINAX can make mistakes. Check important answers with your teacher or textbook.</p><br>
+<p>d) Your data (name, class, memories) is used only to teach you better. We do not sell your data.</p><br>
+<p>e) If you don't know, ask LUMINAX, but still confirm from a teacher or professional.</p><br>
+<p><b>3-Strike Rule:</b> Warning 1, Warning 2, then the 3rd violation blocks the account permanently.</p></div></section>
+
+<!-- ADMIN -->
+<section class="page" id="admin"><h2>Admin</h2>
+<div id="alogin" class="card"><input id="apw" type="password" placeholder="Password"><button onclick="adminIn()">Enter</button></div>
+<div id="apanel" style="display:none"></div></section>
+
+<!-- VOICE -->
+<section class="page" id="voice"><h2 style="text-align:center">Voice Chat</h2>
+<div class="orb"><svg viewBox="0 0 120 100"><use href="#book"/></svg></div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="card"><p id="vt">Tap "Speak" and ask LUMINAX.</p></div><div class="spin" id="sp_voice"></div>
+<select id="vsel"><option>Female<option>Male<option>Cartoon</select>
+<button onclick="vListen()">🎙️ Speak</button><button class="sm" onclick="vm=!vm;speechSynthesis.cancel();this.textContent=vm?'Unmute':'Mute'">Mute</button><button class="sm" onclick="go('lab')">Camera</button><button class="sm red" onclick="speechSynthesis.cancel();go('dash')">End Call</button></section>
+<!-- CAMERA / LAB -->
+<section class="page" id="lab"><h2>Camera / Real Life Lab</h2>
+<div class="drop">Drag photo or video here<br><input type="file" id="labf" accept="image/*,video/*" capture="environment"></div>
+<select id="labo"><option>Solve homework<option>Explain page<option>Mark my work<option>Make notes from video<option>Real Life Lab: explain the science<option>Summarize notes</select>
+<textarea id="labq" rows="2" placeholder="Point your camera at a boiling pot, a plant, a car... or add a question"></textarea>
+<button onclick="labGo()">Analyze</button><div class="spin" id="sp_lab"></div><div class="card"><p id="labout" style="white-space:pre-wrap">Example: See that steam? That is evaporation. Let us learn it now.</p></div></section>
+<!-- MEMORY -->
+<section class="page" id="mem"><h2>This is what I remember about you</h2><div id="memc"></div>
+<button onclick="memNew()">Add New Memory</button><button onclick="memFresh()">Create New Memory For New Chat</button></section>
+<!-- QUIZ -->
+<section class="page" id="quiz"><h2>Quiz Exam Simulator</h2><p class="sub">Type your school and subject. LUMINAX builds a mock in that exam's style.</p>
+<input id="qi" placeholder="e.g. Government Secondary School, SS2 Physics"><button onclick="qStart()">Start Mock (15 min)</button><div class="spin" id="sp_quiz"></div><h3 id="qt" style="text-align:center"></h3><div id="qbox"></div></section>
+<!-- TEXTBOOK -->
+<section class="page" id="tbook"><h2>My Textbook</h2><p class="sub">A textbook made only for you: your weak topics, notes, examples and stories.</p>
+<button onclick="tbGen()">Generate My Textbook</button><div class="spin" id="sp_tb"></div><div class="card"><p id="tbo" style="white-space:pre-wrap">Nothing yet.</p></div><button onclick="tbPdf()">Download PDF</button></section>
+<section class="page" id="more"><h2>More</h2><div id="morel"></div></section>
+<nav id="dock"><a href="#dash">🏠</a><a href="#chat">💬</a><a href="#voice">🎙️</a><a href="#lab">📷</a><a href="#mem">🧠</a><a href="#set">⚙️</a><a href="#more">☰</a></nav>
+<div id="wm">@apex_enterprise</div>
+
+<script>
+/* ===== NETLIFY ENV VARIABLES =====
+ Netlify > Site Settings > Environment Variables. Add:
+ VITE_JSONBIN_BIN_ID, VITE_JSONBIN_MASTER_KEY, VITE_GROK_API_KEY, VITE_WEB3FORMS_ACCESS_KEY
+ NEVER type keys in this file. Inject them as window.env (via a Netlify Function / build step). */
+const E=window.env||{};const BIN=E.VITE_JSONBIN_BIN_ID,MK=E.VITE_JSONBIN_MASTER_KEY,GK=E.VITE_GROK_API_KEY,W3=E.VITE_WEB3FORMS_ACCESS_KEY;
+const $=id=>document.getElementById(id);
+const PLANS={Daily:1,Weekly:7,Monthly:30,Term:90};
+let me=null,sel={};
+/* ---- JSONBin (only shared DB) ---- */
+const db={async get(){try{const r=await fetch(`https://api.jsonbin.io/v3/b/${BIN}/latest`,{headers:{'X-Master-Key':MK}});const j=(await r.json()).record||{};return{users:j.users||[],payments:j.payments||[],mockResults:j.mockResults||[]}}catch(e){return{users:[],payments:[],mockResults:[]}}},
+async save(d){await fetch(`https://api.jsonbin.io/v3/b/${BIN}`,{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':MK},body:JSON.stringify(d)})}};
+const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const spin=(id,on)=>$(id).style.display=on?'block':'none';
+const toB64=f=>new Promise(r=>{if(!f)return r('');const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});
+const dev=localStorage.dev||(localStorage.dev=crypto.randomUUID());
+/* ---- classes ---- */
+(()=>{let o=['Creche'];for(let i=1;i<=6;i++)o.push('Primary '+i);for(let i=1;i<=3;i++)o.push('JSS '+i);for(let i=1;i<=3;i++)o.push('SS '+i);o.push('University','Other');
+$('sc').innerHTML=o.map(x=>`<option>${x}`).join('');$('uni').innerHTML=[1,2,3,4,5,6,7,8].map(i=>`<option>Level ${i}`).join('')})();
+/* ---- router ---- */
+const protectedP=['dash','chat','sub','pay','set','contact','voice','lab','mem','more','quiz','tbook','daily','debate','career','teach','story','mistake'];
+function go(p){location.hash=p}
+function route(){let p=location.hash.slice(1)||(me?'dash':'login');if(location.pathname.endsWith('/admin'))p='admin';
+if(protectedP.includes(p)&&!me)p='login';
+document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==p));
+$('dock').style.display=me&&p!='admin'?'flex':'none';
+document.querySelectorAll('#dock a').forEach(a=>a.classList.toggle('on',a.hash=='#'+p));
+if(p=='dash')paintDash();if(p=='chat')paintChat();scrollTo(0,0)}
+addEventListener('hashchange',route);
+/* ---- status helpers ---- */
+function status(u){if(u.blocked)return'BLOCKED';if(u.pending)return'PENDING';if(u.expiry&&u.expiry>Date.now())return u.free?'FREE':'ACTIVE';return u.expiry?'EXPIRED':'NOT PAID'}
+const limit=u=>({FREE:10,ACTIVE:100}[status(u)]||0);
+const today=()=>new Date().toDateString();
+function used(){const c=JSON.parse(localStorage['cnt_'+me.id]||'{}');return c.d==today()?c.n:0}
+function fmt(ms){let m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return`${d} Days ${h} Hours ${m%60} Mins`}
+/* ---- signup / login ---- */
+async function signup(){
+if(!sag.checked)return alert('Please agree to Terms & Policy');
+if(!sn.value||!sph.value||!sp1.value)return alert('Name, phone and password are required');
+if(sp1.value!==sp2.value)return alert('Passwords do not match');
+spin('s2',1);const d=await db.get();
+if(d.users.find(u=>u.phone==sph.value))return spin('s2',0),alert('Phone already registered');
+const u={id:'u'+Date.now(),name:sn.value,username:sn.value.split(' ')[0].toLowerCase()+Math.floor(Math.random()*999),age:sa.value,dob:sd.value,
+cls:sc.value=='University'?'University '+uni.value:sc.value,country:sco.value,school:ss.value,phone:sph.value,lang:sl.value,style:sst.value,future:sf.value,about:sde.value,
+pic:await toB64(sp.files[0]).then(x=>x.slice(0,60000)),pass:await hash(sp1.value),devices:[dev],warnings:0,blocked:false,expiry:0,pending:false,free:false,streak:1,created:Date.now()};
+d.users.push(u);await db.save(d);spin('s2',0);alert('Account created! Your username: '+u.username);go('login')}
+async function login(){
+spin('s1',1);const d=await db.get(),h=await hash(lp.value);
+const u=d.users.find(x=>(x.phone==lu.value||x.username==lu.value)&&x.pass==h);
+if(!u)return spin('s1',0),alert('Wrong details');
+if(u.blocked)return spin('s1',0),alert('Account blocked. Contact support.');
+if(!u.devices.includes(dev)){if(u.devices.length>=2){u.blocked=true;u.blockReason='Blocked - 3rd Device Login';await db.save(d);return spin('s1',0),alert('Account blocked. Contact support.')}u.devices.push(dev);await db.save(d)}
+spin('s1',0);me=u;localStorage.me=u.id;go('dash')}
+function logout(){me=null;localStorage.removeItem('me');go('login')}
+async function restore(){if(!localStorage.me)return;const d=await db.get();me=d.users.find(u=>u.id==localStorage.me)||null;if(me&&me.blocked)me=null}
+/* ---- dashboard ---- */
+function paintDash(){dn.textContent=me.name;dst.textContent=me.streak;document.querySelectorAll('.nm').forEach(e=>e.textContent=me.name.split(' ')[0]);
+const s=status(me);substat.textContent='Status: '+s;
+clearInterval(window.t);const tick=()=>cd.textContent=me.expiry>Date.now()?'Your subscription ends in: '+fmt(me.expiry-Date.now()):'';tick();window.t=setInterval(tick,3e4);
+if(me.expiry&&me.expiry-Date.now()<864e5&&me.expiry>Date.now())cd.textContent+=' ⚠️ Expires within 24 hours!'}
+function dl(){localStorage.lesson=JSON.stringify({date:today(),text:'Today\'s lesson saved for offline reading.'});alert('Lesson saved to your phone. The LUMINAX App is coming soon for full offline learning!')}
+/* ---- chat ---- */
+function paintChat(){const s=status(me),lim=limit(me);
+left.textContent=lim?`Messages left today: ${Math.max(0,lim-used())}/${lim}`:'Locked';
+chatlog.innerHTML=(JSON.parse(localStorage['chat_'+me.id]||'[]')).map(m=>`<div class="m ${m.r=='user'?'u':'t'}"></div>`).join('');
+[...chatlog.children].forEach((e,i)=>e.textContent=JSON.parse(localStorage['chat_'+me.id])[i].c);
+if(s=='PENDING')chatlog.innerHTML='<p>We have received your payment. Please be patient. Your account will be activated within 24 hours after we confirm your payment. Usually 5 to 30 minutes. Please wait. Please click Notify Admin on WhatsApp so we see you faster.</p>';
+else if(!lim)chatlog.innerHTML='<p>Chat is locked. <a href="#sub">Pay To Continue</a></p>'}
+const CREATOR="I was designed and programmed by Max, Founder & Visionary of APEX ENTERPRISE and the aim of my creation is to help the future generations to learn in a whole new perspective that the world is yet to see. I hope you help us in achieving this dream 🙂";
+async function send(){
+const lim=limit(me);if(!lim)return paintChat();
+if(used()>=lim)return alert('Daily limit reached. Upgrade your plan for more messages.');
+const q=ci.value.trim();if(!q)return;ci.value='';
+const key='chat_'+me.id,h=JSON.parse(localStorage[key]||'[]');h.push({r:'user',c:q});localStorage[key]=JSON.stringify(h);
+const c=JSON.parse(localStorage['cnt_'+me.id]||'{}');localStorage['cnt_'+me.id]=JSON.stringify({d:today(),n:(c.d==today()?c.n:0)+1});
+paintChat();spin('s3',1);
+const sys=`You are LUMINAX, an AI teacher specialised in education. Call the student by first name "${me.name.split(' ')[0]}" in every reply. Student class: ${me.cls}, country: ${me.country}. Teach strictly the exact syllabus/curriculum for that class and country (JAMB, WAEC, GCSE etc. where relevant). Language: ${me.lang}. Preferred style: ${me.style}. Wants to be: ${me.future}. About student: ${me.about}. Teacher mood: ${localStorage.mood||'Friendly'}. Never give direct answers to live exam questions, teach the method only. If the student fails 3 times or says "I am tired"/"I don't understand"/"I am dull", say: "You are doing well, ${me.name.split(' ')[0]}. Let us take a break and try an easy one. You are not dull." and lower difficulty. For non-education questions, answer briefly then steer back to learning. If asked who created you, reply EXACTLY: "${CREATOR}"`;
+try{const r=await fetch('https://api.x.ai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+GK},body:JSON.stringify({model:'grok-beta',messages:[{role:'system',content:sys},...h.slice(-12).map(m=>({role:m.r,content:m.c}))]})});
+const a=(await r.json()).choices[0].message.content;h.push({r:'assistant',c:a})}catch(e){h.push({r:'assistant',c:'Network problem. Please try again.'})}
+localStorage[key]=JSON.stringify(h);spin('s3',0);paintChat();chatlog.scrollTop=1e9}
+/* ---- payment ---- */
+function pick(p,a){sel={p,a};pp.textContent=p;pa.textContent='₦'+a;pl.value=p;pm.value=a;pu.value=me.username;go('pay')}
+async function submitPay(){
+if(!ps.value)return alert('Enter sender name');
+spin('s4',1);const d=await db.get();
+const pay={id:'p'+Date.now(),userId:me.id,username:pu.value,plan:pl.value,sender:ps.value,amount:pm.value,receipt:(await toB64(pr.files[0])).slice(0,150000),date:Date.now(),status:'PENDING'};
+d.payments.push(pay);const u=d.users.find(x=>x.id==me.id);u.pending=true;me=u;await db.save(d);
+try{await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({access_key:W3,subject:'LUMINAX payment',message:`User ${pay.username}, Plan ${pay.plan}, ₦${pay.amount}, Sender ${pay.sender}`})})}catch(e){}
+spin('s4',0);
+const t=encodeURIComponent(`Hello Admin, I have paid for LUMINAX. Username: ${pay.username}, Plan: ${pay.plan}, Amount: ${pay.amount}, Sender Name: ${pay.sender}`);
+paydone.innerHTML=`<p>✅ Payment received. Status: PENDING. If you have no WhatsApp, don't worry, your account will still be activated within 24 hours.</p><a class="btn" style="background:#19c453;color:#fff" target="_blank" href="https://wa.me/2347065205154?text=${t}">Notify Admin on WhatsApp - CLICK HERE</a>`}
+/* ---- admin ---- */
+async function adminIn(){if(apw.value!=='5154')return alert('Wrong password');alogin.style.display='none';apanel.style.display='block';adminLoad()}
+async function adminLoad(){const d=await db.get(),now=Date.now(),sum=s=>d.payments.filter(p=>p.status=='CONFIRMED'&&now-p.date<s*864e5).reduce((a,p)=>a+ +p.amount,0);
+apanel.innerHTML=`<div class="card">Today ₦${sum(1)} · Week ₦${sum(7)} · Month ₦${sum(30)}<br>Students: ${d.users.length} · Active: ${d.users.filter(u=>['ACTIVE','FREE'].includes(status(u))).length}</div>
+<h3>Payments To Confirm</h3>${d.payments.filter(p=>p.status=='PENDING').map(p=>`<div class="card">${p.username} · ${p.plan} · ₦${p.amount} · ${p.sender}<br>${p.receipt?`<img src="${p.receipt}" style="max-width:100%;border-radius:12px">`:''}
+<button class="sm" onclick="act('${p.id}','activate')">Activate</button><button class="sm red" onclick="act('${p.id}','reject')">Reject</button></div>`).join('')||'<p>None</p>'}
+<h3>Students</h3>${d.users.map(u=>`<div class="card"><b>${u.name}</b> · ${u.cls}<br>Phone: <span>${u.phone.slice(0,4)}****${u.phone.slice(-4)}</span> <button class="sm" onclick="this.previousElementSibling.textContent='${u.phone}'">View Full Number</button><br>
+Status: ${u.blockReason||status(u)}${u.expiry>now?' · '+fmt(u.expiry-now):''}<br>Warnings: ${u.warnings}/3${u.warnings>=3?' BLOCKED':''}<br>
+<button class="sm" onclick="uact('${u.id}','free')">Give Free 1 Month</button><button class="sm" onclick="uact('${u.id}','warn')">Warn</button><button class="sm" onclick="uact('${u.id}','exp')">Set Expiry</button><button class="sm red" onclick="uact('${u.id}','block')">Block</button></div>`).join('')}
+<h3>Mock Results</h3>${d.mockResults.map(m=>`<p>${m.username} · ${m.class} · Mock ${m.mockNumber} · ${m.score}/${m.totalQuestions||400} · ${new Date(m.date).toLocaleDateString()}</p>`).join('')||'<p>None</p>'}`}
+async function act(id,a){const d=await db.get(),p=d.payments.find(x=>x.id==id),u=d.users.find(x=>x.id==p.userId);
+if(a=='activate'){p.status='CONFIRMED';u.pending=false;u.free=false;u.expiry=Date.now()+(PLANS[p.plan]||1)*864e5}else{p.status='REJECTED';u.pending=false}
+await db.save(d);adminLoad()}
+async function uact(id,a){const d=await db.get(),u=d.users.find(x=>x.id==id);
+if(a=='free'){const free=d.users.filter(x=>x.free&&x.expiry>Date.now()).length;if(free>=50)return alert('Max 50 free users');u.free=true;u.pending=false;u.expiry=Date.now()+30*864e5}
+if(a=='warn'){u.warnings++;if(u.warnings>=3)u.blocked=true}
+if(a=='exp'){const n=+prompt('Days from now?');if(n){u.expiry=Date.now()+n*864e5;u.pending=false}}if(a=='block')u.blocked=true;
+await db.save(d);adminLoad()}
+/* ---- loader + PWA ---- */
+const msgs=['Initializing LUMINAX...','Connecting Neural Core...','Welcome To Tomorrow...'];
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',e=>{const r=document.createElement('span');r.className='ripple';const k=b.getBoundingClientRect();r.style.cssText=`width:40px;height:40px;left:${e.clientX-k.left-20}px;top:${e.clientY-k.top-20}px`;b.appendChild(r);setTimeout(()=>r.remove(),600)}));
+setTimeout(()=>fill.style.width='100%',50);msgs.forEach((m,i)=>setTimeout(()=>lt.textContent=m,i*1000));
+restore().then(()=>setTimeout(()=>{load.style.opacity=0;setTimeout(()=>load.remove(),1000);route()},3000));
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script><script>
+const first=()=>me.name.split(' ')[0],memories=()=>JSON.parse(localStorage['mem_'+me.id]||'[]'),memSave=a=>localStorage['mem_'+me.id]=JSON.stringify(a);
+const base=()=>`You are LUMINAX, an AI teacher. Call the student "${first()}". Class: ${me.cls}, country: ${me.country}; teach that exact curriculum. Language: ${me.lang}; style: ${me.style}; goal: ${me.future}; about: ${me.about}. Mood: ${localStorage.mood||'Friendly'}. Memories: ${memories().map(m=>m.x).join('; ')}. Never give direct answers to live exam questions, teach the method. If the student is tired or failed 3 times, encourage and lower difficulty. If asked who created you, reply EXACTLY: "${CREATOR}"`;
+async function ai(sys,msgs,model='grok-beta'){try{const r=await fetch('https://api.x.ai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+GK},body:JSON.stringify({model,messages:[{role:'system',content:sys},...msgs]})});return(await r.json()).choices[0].message.content}catch(e){return'Network problem. Please try again.'}}
+function spend(){const l=limit(me);if(!l){alert(status(me)=='PENDING'?'Payment received. Please wait for activation.':'Locked. Please subscribe to continue.');return 0}if(used()>=l){alert('Daily limit reached. Upgrade your plan for more messages.');return 0}localStorage['cnt_'+me.id]=JSON.stringify({d:today(),n:used()+1});return 1}
+const btn=(t,f)=>{const b=document.createElement('button');b.className='sm';b.textContent=t;b.onclick=f;return b};
+/* generic AI modes */
+const MODES={daily:['Daily Challenge','A new challenge every day. Earn XP and keep your streak 🔥','Your answer...','DAILY CHALLENGE: give ONE fresh syllabus-level challenge question, wait for the answer, mark it, explain, award 10-50 XP.','New Challenge',"Give me today's challenge. Subject: "],
+debate:['Debate Mode','Pick a topic. LUMINAX argues the other side.','Your argument...','DEBATE MODE: argue the OPPOSITE side of the student, challenge them, ask probing questions. When they say "score me" or after 5 rounds, give a logic score /10 with feedback.','Start Debate','Debate topic (I will argue against my opinion): '],
+career:['Career Map','From JSS3 upwards: your path to a future job.','Tell LUMINAX your interests...','CAREER MAP: based on the student strengths and interests, suggest careers, a roadmap, the subjects needed and the JAMB/WAEC score needed. Only for JSS3 and above.','Show My Career Map','Show my career map. My interests: '],
+teach:['Learn By Teaching','LUMINAX is the confused student. You are the teacher.','Teach LUMINAX...','LEARN BY TEACHING: pretend to be a confused student of the same level. Ask silly questions, make mistakes on purpose, and praise the student when they correct you.','Start Teaching','I will teach you this topic: '],
+story:['Story Mode','Turn any hard topic into a story.','Type a topic...','STORY MODE: turn the topic into a gripping story, drama or WhatsApp chat between characters, accurate to the syllabus. End with 3 key points.','Turn This Topic Into A Story','Turn this topic into a story: '],
+mistake:['Mistake Detective','Find out WHY you make mistakes.','Paste the question and your working...','MISTAKE DETECTIVE: do not just correct. Explain WHY the student made the mistake, name the pattern, say how often it shows up in this chat, and give a short drill.','Investigate','Find my mistake: ']};
+const H={};
+document.querySelectorAll('#more').forEach(()=>{});
+Object.entries(MODES).forEach(([id,m])=>{H[id]=[];document.getElementById('more').insertAdjacentHTML('beforebegin',`<section class="page" id="${id}"><h2>${m[0]}</h2><p class="sub">${m[1]}</p><div class="card"><div class="cl" id="log_${id}"></div></div><div class="spin" id="sp_${id}"></div><input id="in_${id}" placeholder="${m[2]}" onkeydown="if(event.key=='Enter')mode('${id}')"><button onclick="mode('${id}')">Send</button><button class="sm" onclick="mode('${id}',MODES.${id}[5]+($('in_${id}').value||'my choice'))">${m[4]}</button></section>`)});
+const bub=(id,c,t)=>{const l=$('log_'+id),d=document.createElement('div');d.className='m '+c;d.textContent=t;l.appendChild(d);l.scrollTop=1e9};
+function streak(){const k='st_'+me.id,s=JSON.parse(localStorage[k]||'{"n":0,"xp":0}'),t=today();if(s.d!=t){s.n=(s.d&&new Date(s.d)>Date.now()-1728e5?s.n:0)+1;s.d=t;if(s.n==7)alert('🏅 7-day streak! Special badge unlocked.')}s.xp+=10;localStorage[k]=JSON.stringify(s)}
+async function mode(id,txt){const i=$('in_'+id),q=txt||i.value.trim();if(!q||!spend())return;i.value='';bub(id,'u',q);H[id].push({role:'user',content:q});spin('sp_'+id,1);if(id=='daily')streak();const a=await ai(base()+' '+MODES[id][3],H[id].slice(-12));H[id].push({role:'assistant',content:a});spin('sp_'+id,0);bub(id,'t',a)}
+const _pd=paintDash;paintDash=()=>{_pd();const s=JSON.parse(localStorage['st_'+me.id]||'{}');dst.textContent=(s.n||0)+' · '+(s.xp||0)+'XP'+((s.n||0)>=7?' 🏅':'')};
+$('morel').innerHTML=[['daily','🔥 Daily Challenge'],['debate','🗣️ Debate Mode'],['career','🧭 Career Map'],['teach','🎓 Learn By Teaching'],['quiz','📝 Exam Simulator'],['story','📖 Story Mode'],['mistake','🕵️ Mistake Detective'],['tbook','📚 My Textbook'],['sub','💳 Subscription'],['contact','❓ Contact'],['terms','📜 Terms & Policy']].map(l=>`<a class="btn" href="#${l[0]}">${l[1]}</a>`).join('');
+/* voice */
+let vm=false;const SR=window.SpeechRecognition||window.webkitSpeechRecognition,VH=[];
+function vListen(){if(!SR)return alert('Voice needs a browser with speech support, like Chrome.');const r=new SR();r.onresult=e=>vAsk(e.results[0][0].transcript);r.start();vt.textContent='Listening...'}
+async function vAsk(q){if(!spend())return;vt.textContent='...';VH.push({role:'user',content:q});const a=await ai(base()+' VOICE CALL: answer in 1 to 3 short spoken sentences, no markdown.',VH.slice(-10));VH.push({role:'assistant',content:a});vt.textContent=a;if(!vm){const u=new SpeechSynthesisUtterance(a),v=vsel.value;u.pitch=v=='Female'?1.3:v=='Male'?.8:1.9;u.rate=v=='Cartoon'?1.2:1;speechSynthesis.speak(u)}}
+/* camera / lab */
+const frame=f=>new Promise(r=>{const v=document.createElement('video');v.src=URL.createObjectURL(f);v.muted=true;v.onloadeddata=()=>v.currentTime=1;v.onseeked=()=>{const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);r(c.toDataURL('image/jpeg',.7))}});
+async function labGo(){const f=labf.files[0];if(!f&&!labq.value)return alert('Add a photo, video or question');if(!spend())return;spin('sp_lab',1);const img=f?(f.type.startsWith('video')?await frame(f):await toB64(f)):'';const c=[{type:'text',text:labo.value+'. '+labq.value}];if(img)c.push({type:'image_url',image_url:{url:img}});labout.textContent=await ai(base()+' REAL LIFE LAB: explain the science of what you see in simple real-life terms, or solve, mark or summarize as asked. For video you only see one frame.',[{role:'user',content:c}],img?'grok-2-vision-latest':'grok-beta');spin('sp_lab',0)}
+/* memory */
+function memAdd(k,x){const a=memories();if(!a.find(m=>m.x==x)){a.push({k,x});memSave(a)}}
+function paintMem(){const a=memories();memc.innerHTML='<div class="card"><h3>Profile</h3><p></p></div>'+['Strengths','Weaknesses','Goals','Other'].map(k=>`<div class="card"><h3>${k}</h3>${a.map((m,i)=>m.k==k?`<p class="mi" data-i="${i}"></p>`:'').join('')||'<p class="small">Nothing yet</p>'}</div>`).join('');memc.querySelector('p').textContent=`${me.name} · ${me.cls} · ${me.school} · Wants to be: ${me.future}`;memc.querySelectorAll('.mi').forEach(p=>{const i=+p.dataset.i;p.textContent=a[i].x+' ';p.append(btn('Edit',()=>{const x=prompt('Edit memory',a[i].x);if(x){a[i].x=x;memSave(a);paintMem()}}),btn('Delete',()=>{a.splice(i,1);memSave(a);paintMem()}))})}
+function memNew(){const k=prompt('Type: Strengths, Weaknesses, Goals or Other','Other'),x=k&&prompt('What should LUMINAX remember?');if(x){memAdd(['Strengths','Weaknesses','Goals'].includes(k)?k:'Other',x);paintMem()}}
+function memFresh(){const x=prompt('What should LUMINAX remember in this new chat?');if(!x)return;memAdd('Other',x);localStorage.removeItem('chat_'+me.id);go('chat')}
+/* quiz simulator */
+let Q=[],qx=0,qs=0,qw=[],qT,qEnd,qSub='';
+async function qStart(){if(!qi.value)return alert('Type your school and subject');if(!spend())return;spin('sp_quiz',1);const t=await ai(base()+' Reply ONLY with a JSON array of 10 exam questions: [{"question":"","options":["","","",""],"answer":0,"topic":""}] where answer is the option index 0-3. Match the style and difficulty of the described exam. Include only questions whose answers you can verify.',[{role:'user',content:qi.value}]);spin('sp_quiz',0);try{Q=JSON.parse(t.match(/\[[\s\S]*\]/)[0])}catch(e){return alert('Could not build the exam. Try again.')}qx=qs=0;qw=[];qSub=qi.value;qEnd=Date.now()+9e5;clearInterval(qT);qT=setInterval(()=>{const l=qEnd-Date.now();if(l<=0)return qDone();qt.textContent=Math.floor(l/6e4)+':'+String(Math.floor(l%6e4/1e3)).padStart(2,'0')},1e3);qShow()}
+function qShow(){if(qx>=Q.length)return qDone();const q=Q[qx];qbox.innerHTML=`<div class="card"><b>${qx+1}/${Q.length}</b><p></p>${q.options.map((o,i)=>`<button onclick="qAns(${i})"></button>`).join('')}</div>`;qbox.querySelector('p').textContent=q.question;qbox.querySelectorAll('button').forEach((b,i)=>b.textContent='ABCD'[i]+'. '+q.options[i])}
+function qAns(i){if(i==Q[qx].answer)qs++;else qw.push(Q[qx].topic);qx++;qShow()}
+async function qDone(){clearInterval(qT);const p=Math.round(qs/Q.length*100),g=p>=70?'A':p>=60?'B':p>=50?'C':p>=45?'D':'F',wk=[...new Set(qw)];qbox.innerHTML=`<div class="card"><h3>Score: ${qs}/${Q.length} (${p}%)</h3><p>Predicted grade: ${g}</p><p>Weak topics: ${wk.join(', ')||'None 🎉'}</p></div>`;qt.textContent='';wk.forEach(t=>memAdd('Weaknesses',t));const d=await db.get();d.mockResults.push({userId:me.id,username:me.username,class:me.cls,subject:qSub,mockNumber:d.mockResults.filter(m=>m.userId==me.id).length+1,score:qs,totalQuestions:Q.length,date:Date.now(),timeUsed:Math.round((9e5-Math.max(0,qEnd-Date.now()))/1e3)});db.save(d)}
+/* textbook */
+async function tbGen(){if(!spend())return;spin('sp_tb',1);const h=JSON.parse(localStorage['chat_'+me.id]||'[]').slice(-30).map(m=>m.c).join('\n');tbo.textContent=await ai(base()+' Write a personal textbook for this student ONLY on their weak topics: short notes, worked examples, a mini story per topic and 3 practice questions each.',[{role:'user',content:'Recent chat:\n'+h}]);spin('sp_tb',0)}
+function tbPdf(){const w=open('');w.document.write('<title>My LUMINAX Textbook</title><body style="font:15px/1.6 serif;white-space:pre-wrap;padding:20px"></body>');w.document.body.textContent=tbo.textContent;w.print()}
+/* settings + curriculum sync */
+setcl.innerHTML=[...$('sc').options].map(o=>o.text).filter(x=>x!='University').concat([1,2,3,4,5,6,7,8].map(i=>'University Level '+i)).map(x=>`<option>${x}`).join('');
+async function saveSet(){const d=await db.get(),u=d.users.find(x=>x.id==me.id);Object.assign(u,{country:setco.value,cls:setcl.value,lang:setlg.value});me=u;await db.save(d);alert('Saved. LUMINAX now follows the '+u.country+' '+u.cls+' curriculum.')}
+addEventListener('hashchange',()=>{if(!me)return;const h=location.hash.slice(1);if(h=='mem')paintMem();if(h=='set'){setco.value=me.country||'';setcl.value=me.cls;setlg.value=me.lang}});
+</script></body></html>
